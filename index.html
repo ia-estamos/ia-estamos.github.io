@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡IA Estamos! — Los seminarios de Investigación en IA Beauchefinos</title>
+<meta name="description" content="Ciclo semanal de charlas sobre inteligencia artificial en la Facultad de Ciencias Físicas y Matemáticas de la Universidad de Chile.">
+<meta property="og:title" content="¡IA Estamos! — Seminarios de Investigación en IA Beauchefinos">
+<meta property="og:description" content="Charlas semanales de IA en Beauchef 851, FCFM, Universidad de Chile.">
+<link rel="icon" href="logos/uchile.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3F3EF; --ink: #111111; --muted: #5A5A55; --line: #CFCFC7; --accent: #2446D8;
+    --sans: 'Space Grotesk', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+  a { color: inherit; }
+  a:hover { color: var(--accent); }
+  .wrap { max-width: 1216px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  .mono { font-family: var(--mono); }
+  .label { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; }
+
+  header.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--ink); font-family: var(--mono); font-size: 13px; }
+  header.top nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  header.top nav a { text-decoration: none; }
+  header.top nav a.hl { color: var(--accent); }
+
+  .hero { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--ink); }
+  .hero-main { flex: 999 1 600px; min-width: 0; padding: 48px 24px 40px; border-right: 1px solid var(--line); }
+  .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  h1 { margin: 0; font-size: clamp(52px, 8vw, 88px); line-height: 1; letter-spacing: -0.045em; font-weight: 700; }
+  .title-row img { height: 112px; width: auto; mix-blend-mode: multiply; }
+  .subtitle { margin: 32px 0 0; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 500; }
+  .lead { margin: 24px 0 0; font-size: 19px; line-height: 1.45; max-width: 600px; color: #33332F; }
+  .logos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .logos > div { width: 120px; height: 76px; background: #fff; padding: 10px; display: flex; align-items: center; justify-content: center; }
+  .logos img { max-width: 100%; max-height: 56px; object-fit: contain; }
+
+  .hero-side { flex: 1 1 320px; display: flex; flex-direction: column; font-family: var(--mono); font-size: 14px; }
+  .cell { padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .cell .big { margin-top: 6px; font-size: 22px; font-family: var(--sans); font-weight: 500; }
+  .cell .small { margin-top: 4px; color: var(--muted); }
+  .next { padding: 20px 24px; flex-grow: 1; background: var(--ink); color: var(--bg); display: flex; flex-direction: column; gap: 16px; }
+  .next .label { color: #B9B9B2; }
+  .next .big { font-size: 22px; font-family: var(--sans); font-weight: 500; line-height: 1.2; margin-top: 6px; }
+  .next .small { color: #B9B9B2; margin-top: 6px; line-height: 1.5; }
+  .subs { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px; text-decoration: none; font-family: var(--mono); font-size: 13px; }
+  .btn.solid { background: var(--accent); color: #fff; }
+  .btn.solid:hover { color: #fff; filter: brightness(1.1); }
+  .btn.ghost-dark { border: 1px solid var(--bg); color: var(--bg); }
+  .btn.ghost-dark:hover { background: var(--bg); color: var(--ink); }
+  .btn.ghost { border: 1px solid var(--ink); color: var(--ink); }
+
+  .section-head { padding: 28px 24px 24px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px; }
+  h2 { margin: 0; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; }
+  h2 .count { font-family: var(--mono); font-size: 14px; color: var(--muted); font-weight: 400; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { min-height: 36px; padding: 0 12px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-family: var(--mono); font-size: 12px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .chip .n { opacity: 0.6; margin-left: 4px; }
+  .chip:disabled { opacity: 0.45; cursor: default; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .card { padding: 22px 24px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; min-height: 230px; }
+  .card .meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .card h3 { margin: 0; font-size: 21px; line-height: 1.22; font-weight: 500; letter-spacing: -0.01em; }
+  .card .who { margin-top: auto; }
+  .card .name { font-size: 15px; font-weight: 700; }
+  .card .aff { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .card .where { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-family: var(--mono); font-size: 11px; padding: 3px 7px; border: 1px solid var(--line); color: #33332F; }
+  details summary { cursor: pointer; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  details p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #33332F; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; font-family: var(--mono); font-size: 12px; }
+  .links a { color: var(--accent); }
+  .card.upcoming { background: #fff; }
+  #proximas:not([hidden]) + #archivo { border-top: 1px solid var(--ink); }
+  .empty { padding: 32px 24px; color: var(--muted); font-family: var(--mono); font-size: 13px; }
+
+  footer { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; padding: 32px 24px 40px; border-top: 1px solid var(--ink); }
+  footer .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  footer .actions .btn { min-height: 48px; font-size: 14px; padding: 0 20px; }
+  footer .uni { display: flex; align-items: center; gap: 16px; }
+  footer .uni img { height: 84px; width: auto; mix-blend-mode: multiply; }
+  footer .uni div { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+  @media (max-width: 640px) {
+    .title-row img { height: 80px; }
+    .hero-main { border-right: 0; }
+    .logos > div { width: calc(33.33% - 6px); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <span>¡IA_ESTAMOS! / FCFM · UCHILE</span>
+  <nav>
+    <a href="#proximas">[programa]</a>
+    <a href="#archivo">[archivo]</a>
+    <a href="#organizan">[organizan]</a>
+    <a class="js-cal" href="#" target="_blank" rel="noopener">[calendario]</a>
+    <a class="js-group hl" href="#" target="_blank" rel="noopener">[google group]</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-main">
+    <div class="title-row">
+      <h1>¡IA Estamos!</h1>
+      <img src="logos/uchile.png" alt="Universidad de Chile">
+    </div>
+    <p class="subtitle">Los seminarios de<br>Investigación en IA Beauchefinos</p>
+    <p class="lead">Ciclo semanal de charlas sobre inteligencia artificial en la Facultad de Ciencias Físicas y Matemáticas: de los fundamentos matemáticos a las aplicaciones.</p>
+    <div id="organizan" style="margin-top: 28px">
+      <div class="label">Organizan</div>
+      <div class="logos">
+        <div title="Departamento de Ciencias de la Computación"><img src="logos/dcc.png" alt="DCC — Departamento de Ciencias de la Computación"></div>
+        <div title="Centro de Modelamiento Matemático"><img src="logos/cmm.png" alt="CMM — Centro de Modelamiento Matemático"></div>
+        <div title="Iniciativa de Datos e Inteligencia Artificial"><img src="logos/idia.png" alt="IDIA — Iniciativa de Datos e Inteligencia Artificial"></div>
+        <div title="Departamento de Ingeniería Eléctrica"><img src="logos/die.png" alt="DIE — Departamento de Ingeniería Eléctrica"></div>
+        <div title="Departamento de Ingeniería Matemática"><img src="logos/dim.png" alt="DIM — Departamento de Ingeniería Matemática"></div>
+        <div title="ReLeLa — Representations for Learning and Language"><img src="logos/relela.png" alt="ReLeLa — Representations for Learning and Language"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-side">
+    <div class="cell"><div class="label">Cuándo</div><div class="big">Miércoles, 12:30</div></div>
+    <div class="cell"><div class="label">Dónde</div><div class="big">Beauchef 851</div><div class="small">sala según la charla</div></div>
+    <div class="next">
+      <div id="next-box"></div>
+      <div class="subs">
+        <a class="btn solid js-cal" href="#" target="_blank" rel="noopener">+ Google Calendar <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost-dark js-group" href="#" target="_blank" rel="noopener">Unirse al Google Group <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proximas" hidden>
+  <div class="section-head"><h2>Próximas charlas <span class="count" id="up-count"></span></h2></div>
+  <div class="grid" id="up-grid"></div>
+</section>
+
+<section id="archivo">
+  <div class="section-head">
+    <h2>Archivo <span class="count" id="arch-count"></span></h2>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
+  </div>
+  <div class="grid" id="arch-grid"></div>
+</section>
+
+<footer>
+  <div class="actions">
+    <a class="btn solid js-cal" href="#" target="_blank" rel="noopener">+ suscribirse al calendario ↗</a>
+    <a class="btn ghost js-group" href="#" target="_blank" rel="noopener">unirse al google group ↗</a>
+  </div>
+  <div class="uni">
+    <img src="logos/uchile.png" alt="Universidad de Chile">
+    <div>FCFM · UNIVERSIDAD DE CHILE<br>BEAUCHEF 851, SANTIAGO</div>
+  </div>
+</footer>
+
+</div>
+
+<script src="charlas.js"></script>
+<script>
+(function () {
+  var CONFIG = window.CONFIG || {}, TAGS = window.TAGS || [], RAW = window.CHARLAS || [];
+  var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+  document.querySelectorAll('.js-cal').forEach(function (a) { a.href = CONFIG.calendario; });
+  document.querySelectorAll('.js-group').forEach(function (a) { a.href = CONFIG.grupo; });
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'class') n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function pad(x) { return String(x).padStart(2, '0'); }
+
+  var talks = RAW.map(function (t) {
+    var d = new Date(t.fecha + 'T' + (t.hora || '12:30') + ':00');
+    return Object.assign({}, t, { date: d, tags: t.tags || [], links: t.links || {} });
+  }).sort(function (a, b) { return a.date - b.date; });
+  talks.forEach(function (t, i) { t.n = pad(i + 1); });
+
+  // A talk counts as upcoming until two hours after its start.
+  var now = new Date();
+  var upcoming = talks.filter(function (t) { return t.date.getTime() + 2 * 3600e3 >= now.getTime(); });
+  var past = talks.filter(function (t) { return upcoming.indexOf(t) < 0; }).reverse();
+
+  // Next-talk box
+  var box = document.getElementById('next-box');
+  var nx = upcoming[0];
+  box.appendChild(el('div', { class: 'label', text: 'Próxima' }));
+  if (nx) {
+    box.appendChild(el('div', { class: 'big', text: nx.titulo }));
+    box.appendChild(el('div', { class: 'small', text: nx.nombre + ' — ' + nx.afiliacion }));
+    box.appendChild(el('div', { class: 'small', text:
+      DIAS[nx.date.getDay()] + ' ' + nx.date.getDate() + ' ' + MESES[nx.date.getMonth()] + ', ' + nx.hora + (nx.sala ? ' · ' + nx.sala : '') }));
+  } else {
+    box.appendChild(el('div', { class: 'big', text: CONFIG.sinProxima || 'Por anunciar' }));
+  }
+
+  function card(t, isUp) {
+    var meta = el('div', { class: 'meta' }, [
+      el('span', { text: 'N°' + t.n + ' · ' + pad(t.date.getDate()) + '.' + pad(t.date.getMonth() + 1) + '.' + t.date.getFullYear() }),
+      el('span', { text: t.hora })
+    ]);
+    var linkNames = { afiche: 'afiche', slides: 'slides', video: 'video', paper: 'paper' };
+    var linkNodes = Object.keys(t.links).filter(function (k) { return t.links[k]; }).map(function (k) {
+      return el('a', { href: t.links[k], target: '_blank', rel: 'noopener', text: (linkNames[k] || k) + ' ↗' });
+    });
+    return el('article', { class: 'card' + (isUp ? ' upcoming' : '') }, [
+      meta,
+      el('h3', { text: t.titulo }),
+      t.resumen ? el('details', {}, [el('summary', { text: 'resumen' }), el('p', { text: t.resumen })]) : null,
+      el('div', { class: 'who' }, [
+        el('div', { class: 'name', text: t.nombre }),
+        el('div', { class: 'aff', text: t.afiliacion })
+      ]),
+      t.sala ? el('div', { class: 'where', text: t.sala }) : null,
+      el('div', { class: 'tags' }, t.tags.map(function (g) { return el('span', { class: 'tag', text: g }); })),
+      linkNodes.length ? el('div', { class: 'links' }, linkNodes) : null
+    ]);
+  }
+
+  // Upcoming section
+  if (upcoming.length) {
+    document.getElementById('proximas').hidden = false;
+    document.getElementById('up-count').textContent = '/ ' + upcoming.length;
+    var ug = document.getElementById('up-grid');
+    upcoming.forEach(function (t) { ug.appendChild(card(t, true)); });
+  }
+
+  // Archive with tag filter
+  var current = 'Todas';
+  var chips = document.getElementById('chips');
+  var grid = document.getElementById('arch-grid');
+  var countEl = document.getElementById('arch-count');
+  function countFor(tag) { return tag === 'Todas' ? past.length : past.filter(function (t) { return t.tags.indexOf(tag) >= 0; }).length; }
+
+  function render() {
+    chips.innerHTML = '';
+    ['Todas'].concat(TAGS).forEach(function (tag) {
+      var n = countFor(tag);
+      var b = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(tag === current) }, [
+        document.createTextNode(tag), el('span', { class: 'n', text: String(n) })
+      ]);
+      if (!n && tag !== 'Todas') b.disabled = true;
+      b.addEventListener('click', function () { current = tag; render(); });
+      chips.appendChild(b);
+    });
+    var list = current === 'Todas' ? past : past.filter(function (t) { return t.tags.indexOf(current) >= 0; });
+    countEl.textContent = '/ ' + list.length + (list.length === 1 ? ' charla' : ' charlas');
+    grid.innerHTML = '';
+    if (!list.length) grid.appendChild(el('div', { class: 'empty', text: 'Aún no hay charlas en este tema.' }));
+    list.forEach(function (t) { grid.appendChild(card(t, false)); });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
