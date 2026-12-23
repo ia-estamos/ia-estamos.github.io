@@ -67,6 +67,7 @@ window.CHARLAS = [
     abstract: [
       "La charla discutió cómo los grandes modelos de lenguaje memorizan y adquieren conocimiento, a partir del trabajo en un dataset para evaluar conocimiento sobre cultura LATAM."
     ],
+    foto: "fotos/yannis-karmim.png",
     tags: ["Natural Language Processing", "Explainable AI"],
     links: { slides: "https://relela.com/slides/2026-05-06-yannis-karmim-knowledge-acquisition-llm.pdf" }
   },
