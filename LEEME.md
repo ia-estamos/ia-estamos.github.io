@@ -3,11 +3,17 @@
 Sitio estático (sin servidor) de los Seminarios de Investigación en IA Beauchefinos.
 
 ```
-index.html     la página (diseño y lógica; normalmente no se toca)
 charlas.js     ← los datos: charlas, temas y enlaces. ES EL ÚNICO ARCHIVO A EDITAR.
+index.html     portada (próxima charla, suscripción, archivo con filtros)
+charla.html    ficha de cada charla: charla.html?id=<id> (se genera sola desde charlas.js)
+estilos.css    diseño compartido
+sitio.js       funciones compartidas
 logos/         logos de la Universidad y de las unidades organizadoras
 .nojekyll      archivo vacío que le indica a GitHub Pages publicar tal cual
 ```
+
+Las carpetas `afiches/` y `fotos/` no existen todavía: créelas si quiere guardar
+afiches o fotos de expositores dentro del sitio (ver sección 2).
 
 Para verlo en su computador, basta con abrir `index.html` en el navegador.
 
@@ -30,10 +36,14 @@ Para verlo en su computador, basta con abrir `index.html` en el navegador.
 
 1. En GitHub, abra `charlas.js` y haga clic en el lápiz (**Edit this file**).
 2. Copie un bloque completo `{ ... },` y péguelo al final de la lista, antes de `];`.
-3. Cambie los datos (fecha `AAAA-MM-DD`, hora, sala, nombre, afiliación, título, resumen, temas y enlaces).
+3. Cambie los datos. Lo mínimo: `id`, `fecha`, `hora`, `sala`, `nombre`, `afiliacion`, `titulo`, `resumen`, `abstract` y `tags`.
+   Opcionales: `bio`, `programa`, `idioma`, `tipo`, `afiche`, `foto`, `links` (slides, video, paper, inscripcion).
+   El `id` es la dirección de la ficha (por ejemplo `nombre-apellido`): sin espacios ni tildes, y distinto para cada charla.
 4. **Commit changes**. El sitio se actualiza en uno o dos minutos.
 
-La página decide sola: las charlas con fecha futura aparecen en *Próxima* y *Próximas charlas*; las pasadas se mueven al archivo. No hay que borrar nada.
+**Afiches y fotos.** Puede poner la dirección de una imagen en internet (`"https://..."`) o subir la imagen al repositorio: en GitHub, **Add file → Upload files**, arrástrela a una carpeta `afiches/` o `fotos/`, y escriba por ejemplo `afiche: "afiches/nombre-apellido.png"`. Por ahora los afiches de 2026 se cargan desde relela.com; si ese sitio cambia, conviene copiarlos a `afiches/`.
+
+La página decide sola: las charlas con fecha futura aparecen en *Próxima* y *Próximas charlas* (y su ficha muestra un botón para agregarla al calendario personal); las pasadas se mueven al archivo. No hay que borrar nada.
 
 Errores típicos que dejan la página en blanco: una coma faltante entre bloques, o comillas sin cerrar. Si ocurre, revise el último cambio (pestaña **History** del archivo) o deshágalo.
 

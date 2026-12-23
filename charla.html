@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charla — ¡IA Estamos!</title>
+<meta name="description" content="Ficha de una charla del ciclo ¡IA Estamos!, FCFM, Universidad de Chile.">
+<link rel="icon" href="logos/uchile.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="home" href="./">¡IA_ESTAMOS! / FCFM · UCHILE</a>
+  <nav>
+    <a href="./#proximas">[programa]</a>
+    <a href="./#archivo">[archivo]</a>
+    <a class="js-cal" href="#" target="_blank" rel="noopener">[calendario]</a>
+    <a class="js-group hl" href="#" target="_blank" rel="noopener">[google group]</a>
+  </nav>
+</header>
+
+<div class="crumbs"><a href="./#archivo">← Todas las charlas</a><span id="crumb-n"></span></div>
+
+<main id="talk"></main>
+
+<footer>
+  <div class="links">
+    <a class="btn solid js-cal" href="#" target="_blank" rel="noopener">+ suscribirse al calendario ↗</a>
+    <a class="btn ghost js-group" href="#" target="_blank" rel="noopener">unirse al google group ↗</a>
+  </div>
+  <div class="uni">
+    <img src="logos/uchile.png" alt="Universidad de Chile">
+    <div>FCFM · UNIVERSIDAD DE CHILE<br>BEAUCHEF 851, SANTIAGO</div>
+  </div>
+</footer>
+
+</div>
+
+<script src="charlas.js"></script>
+<script src="sitio.js"></script>
+<script>
+(function () {
+  var S = window.SITIO, el = S.el;
+  S.wireLinks();
+  var all = S.talks();
+  var id = new URLSearchParams(location.search).get('id');
+  var i = all.findIndex(function (t) { return t.id === id; });
+  var root = document.getElementById('talk');
+
+  if (i < 0) {
+    root.appendChild(el('div', { class: 'empty' }, ['No encontramos esa charla. ', el('a', { href: './#archivo', text: 'Ver todas las charlas' })]));
+    return;
+  }
+  var t = all[i], up = S.isUpcoming(t);
+  document.title = t.titulo + ' — ' + t.nombre + ' · ¡IA Estamos!';
+  document.getElementById('crumb-n').textContent = 'N°' + t.n + (t.tipo ? ' · ' + t.tipo : '');
+
+  var LINKS = { slides: 'Slides', paper: 'Artículo', video: 'Video', codigo: 'Código', inscripcion: 'Inscripción' };
+  var actions = [];
+  if (up) actions.push(el('a', { class: 'btn solid', href: S.eventUrl(t), target: '_blank', rel: 'noopener' }, ['+ Agregar a mi calendario', el('span', { 'aria-hidden': 'true', text: '↗' })]));
+  Object.keys(t.links).forEach(function (k) {
+    if (!t.links[k]) return;
+    if (k === 'inscripcion' && !up) return;
+    actions.push(el('a', { class: 'btn ghost', href: t.links[k], target: '_blank', rel: 'noopener' }, [(LINKS[k] || k), el('span', { 'aria-hidden': 'true', text: '↗' })]));
+  });
+
+  var facts = el('dl', { class: 'facts' }, [
+    el('dt', { text: 'Fecha' }), el('dd', { text: S.cap(S.longDate(t)) }),
+    el('dt', { text: 'Hora' }), el('dd', { text: t.hora + (t.duracion && t.duracion > 90 ? ' (jornada)' : '') }),
+    t.sala ? el('dt', { text: 'Lugar' }) : null, t.sala ? el('dd', { text: t.sala }) : null,
+    t.idioma ? el('dt', { text: 'Idioma' }) : null, t.idioma ? el('dd', { text: t.idioma }) : null
+  ]);
+
+  function paras(title, list) {
+    if (!list || !list.length) return null;
+    return el('section', { class: 'block' }, [el('h2', { text: title })].concat(list.map(function (p) { return el('p', { text: p }); })));
+  }
+
+  var main = el('div', { class: 'talk-main' }, [
+    el('div', { class: 'label', text: up ? 'Próxima charla' : 'Charla realizada' }),
+    el('h1', { text: t.titulo }),
+    el('div', { class: 'speaker' }, [el('div', { class: 'name', text: t.nombre }), el('div', { class: 'aff', text: t.afiliacion })]),
+    facts,
+    actions.length ? el('div', { class: 'actions' }, actions) : null,
+    el('div', { class: 'tags' }, t.tags.map(function (g) { return el('span', { class: 'tag', text: g }); })),
+    paras('Resumen', t.abstract || (t.resumen ? [t.resumen] : [])),
+    t.programa && t.programa.length ? el('section', { class: 'block' }, [el('h2', { text: 'Programa' }), el('ul', {}, t.programa.map(function (x) { return el('li', { text: x }); }))]) : null,
+    paras('Biografía', t.bio)
+  ]);
+
+  var side = el('aside', { class: 'talk-side' }, [
+    t.foto ? el('img', { class: 'photo', src: t.foto, alt: 'Foto de ' + t.nombre }) : null,
+    t.afiche ? el('a', { class: 'poster', href: t.afiche, target: '_blank', rel: 'noopener', title: 'Ver afiche en tamaño completo' }, [
+      el('img', { src: t.afiche, alt: 'Afiche: ' + t.nombre + ' — ' + t.titulo, loading: 'lazy' })
+    ]) : null,
+    el('div', { class: 'side-box' }, [
+      el('p', { text: 'No te pierdas las próximas charlas.' }),
+      el('a', { class: 'btn solid', href: S.config.calendario, target: '_blank', rel: 'noopener' }, ['+ Google Calendar', el('span', { 'aria-hidden': 'true', text: '↗' })]),
+      el('a', { class: 'btn ghost', href: S.config.grupo, target: '_blank', rel: 'noopener' }, ['Unirse al Google Group', el('span', { 'aria-hidden': 'true', text: '↗' })])
+    ])
+  ]);
+
+  root.appendChild(el('article', { class: 'talk' }, [main, side]));
+
+  var prev = all[i - 1], next = all[i + 1];
+  if (prev || next) {
+    root.appendChild(el('nav', { class: 'pager', 'aria-label': 'Otras charlas' }, [
+      prev ? el('a', { href: S.pageUrl(prev) }, [el('span', { class: 'label', text: '← Anterior' }), el('span', { class: 't', text: prev.titulo })]) : null,
+      next ? el('a', { href: S.pageUrl(next) }, [el('span', { class: 'label', text: 'Siguiente →' }), el('span', { class: 't', text: next.titulo })]) : null
+    ]));
+  }
+})();
+</script>
+</body>
+</html>
